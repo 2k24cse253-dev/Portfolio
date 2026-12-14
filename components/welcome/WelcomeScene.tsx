@@ -4,7 +4,6 @@ import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { Float, Environment } from "@react-three/drei";
 import * as THREE from "three";
-import { profile } from "@/data/content";
 
 function GoldParticles({ count = 120 }: { count?: number }) {
   const ref = useRef<THREE.Points>(null);
@@ -77,8 +76,8 @@ function MandalaRings() {
   );
 }
 
-function PortraitCard() {
-  const texture = useLoader(THREE.TextureLoader, profile.photo);
+function PortraitCard({ photo }: { photo: string }) {
+  const texture = useLoader(THREE.TextureLoader, photo);
   const mesh = useRef<THREE.Mesh>(null);
   const { size } = useThree();
 
@@ -128,7 +127,7 @@ function PortraitCard() {
   );
 }
 
-function Scene() {
+function Scene({ photo }: { photo: string }) {
   return (
     <>
       <ambientLight intensity={0.55} />
@@ -136,7 +135,7 @@ function Scene() {
       <pointLight position={[-4, 2, 3]} intensity={0.7} color="#ff2d55" />
       <pointLight position={[3, -2, 2]} intensity={0.45} color="#f5a524" />
       <Suspense fallback={null}>
-        <PortraitCard />
+        <PortraitCard photo={photo} />
         <Environment preset="studio" environmentIntensity={0.45} />
       </Suspense>
       <MandalaRings />
@@ -145,7 +144,7 @@ function Scene() {
   );
 }
 
-export default function WelcomeScene() {
+export default function WelcomeScene({ photo }: { photo: string }) {
   return (
     <div className="absolute inset-0" aria-hidden>
       <Canvas
@@ -154,7 +153,7 @@ export default function WelcomeScene() {
         gl={{ antialias: true, alpha: true }}
         className="!absolute inset-0"
       >
-        <Scene />
+        <Scene photo={photo} />
       </Canvas>
     </div>
   );

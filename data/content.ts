@@ -32,6 +32,8 @@ export const profile = {
   ],
 };
 
+export type Profile = typeof profile;
+
 export const experience = [
   {
     role: "Production Merchandising Intern",
@@ -95,6 +97,7 @@ export type Project = {
   gallery?: GalleryImage[];
   nextId?: string;
   upcoming?: boolean;
+  pdfUrl?: string;
 };
 
 export const projects: Project[] = [

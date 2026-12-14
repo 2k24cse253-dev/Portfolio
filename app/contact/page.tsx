@@ -2,41 +2,46 @@ import Nav from "@/components/Nav";
 import StatusBar from "@/components/StatusBar";
 import Reveal from "@/components/Reveal";
 import Backdrop from "@/components/Backdrop";
-import { profile } from "@/data/content";
+import ContactForm from "@/components/ContactForm";
+import { getSiteData } from "@/lib/store";
 import { fashionImages } from "@/data/images";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Contact — Varshinie A. R.",
 };
 
-const channels = [
-  {
-    label: "Email",
-    value: profile.email,
-    href: `mailto:${profile.email}`,
-    external: false,
-  },
-  {
-    label: "Phone",
-    value: profile.phone,
-    href: `tel:${profile.phone.replace(/\s/g, "")}`,
-    external: false,
-  },
-  {
-    label: "LinkedIn",
-    value: profile.linkedinLabel,
-    href: profile.linkedin,
-    external: true,
-  },
-  {
-    label: "Behance",
-    value: profile.behanceLabel,
-    href: profile.behance,
-    external: true,
-  },
-];
-
 export default function ContactPage() {
+  const { profile } = getSiteData();
+
+  const channels = [
+    {
+      label: "Email",
+      value: profile.email,
+      href: `mailto:${profile.email}`,
+      external: false,
+    },
+    {
+      label: "Phone",
+      value: profile.phone,
+      href: `tel:${profile.phone.replace(/\s/g, "")}`,
+      external: false,
+    },
+    {
+      label: "LinkedIn",
+      value: profile.linkedinLabel,
+      href: profile.linkedin,
+      external: true,
+    },
+    {
+      label: "Behance",
+      value: profile.behanceLabel,
+      href: profile.behance,
+      external: true,
+    },
+  ];
+
   const mailto = `mailto:${profile.email}?subject=Portfolio%20enquiry%20for%20Varshinie%20A.%20R.&body=Hi%20Varshinie%2C%0A%0AI%20came%20across%20your%20portfolio...`;
 
   return (
@@ -106,15 +111,18 @@ export default function ContactPage() {
                 <p className="serif mt-4 text-2xl italic leading-snug text-cream">
                   Have a campaign, lookbook or brand story that needs a stylist&apos;s eye?
                 </p>
-                <p className="mt-4 flex-1 text-[15px] leading-relaxed text-muted">
+                <p className="mt-4 text-[15px] leading-relaxed text-muted">
                   Send a short brief — timeline, scope and references help me reply with the
                   right ideas and availability.
                 </p>
+
+                <ContactForm />
+
                 <a
                   href={mailto}
-                  className="display mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-rose px-7 py-4 text-xs tracking-[0.16em] text-white transition hover:brightness-110"
+                  className="mt-5 inline-flex items-center justify-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-muted uppercase transition hover:text-cream"
                 >
-                  Write an Email →
+                  Or write an email directly →
                 </a>
                 <p className="mt-5 text-[11px] font-semibold tracking-[0.16em] text-muted uppercase">
                   {profile.location} · {profile.openTo}
@@ -125,7 +133,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <StatusBar />
+      <StatusBar profile={profile} />
     </main>
   );
 }

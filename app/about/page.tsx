@@ -4,14 +4,10 @@ import Nav from "@/components/Nav";
 import StatusBar from "@/components/StatusBar";
 import Reveal from "@/components/Reveal";
 import Backdrop from "@/components/Backdrop";
-import {
-  achievements,
-  education,
-  experience,
-  profile,
-  skills,
-} from "@/data/content";
+import { getSiteData } from "@/lib/store";
 import { fashionImages } from "@/data/images";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "About — Varshinie A. R.",
@@ -43,6 +39,9 @@ const metrics = [
 ];
 
 export default function AboutPage() {
+  const { profile, experience, skills, achievements, education } = getSiteData();
+  const [first, ...rest] = profile.name.split(" ");
+
   return (
     <main className="relative grain overflow-hidden">
       <Nav />
@@ -68,7 +67,7 @@ export default function AboutPage() {
                 Profile
               </p>
               <h1 className="display mt-4 text-[clamp(2.4rem,7vw,4.6rem)] leading-[0.95] text-cream">
-                Varshinie <span className="text-gradient-rose">A. R.</span>
+                {first} <span className="text-gradient-rose">{rest.join(" ")}</span>
               </h1>
               <p className="serif mt-4 max-w-xl text-xl italic leading-snug text-rose-soft sm:text-2xl">
                 Brand stylist &amp; strategist shaping how garments are seen, felt and
@@ -399,7 +398,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <StatusBar />
+      <StatusBar profile={profile} />
     </main>
   );
 }

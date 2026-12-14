@@ -7,18 +7,21 @@ import Nav from "@/components/Nav";
 import StatusBar from "@/components/StatusBar";
 import Backdrop from "@/components/Backdrop";
 import WelcomeGate from "@/components/welcome/WelcomeGate";
-import { profile, projects } from "@/data/content";
+import { getSiteData } from "@/lib/store";
 import { fashionImages } from "@/data/images";
 
+export const dynamic = "force-dynamic";
+
 export default function HomePage() {
+  const { profile, projects } = getSiteData();
   const featured = projects.filter((p) => p.featured);
 
   return (
     <main className="grain relative overflow-hidden">
-      <WelcomeGate />
+      <WelcomeGate profile={profile} />
       <Nav />
-      <Hero />
-      <Marquee />
+      <Hero profile={profile} />
+      <Marquee profile={profile} />
 
       {/* Selected work — watermark + parallax fabric band */}
       <section className="relative overflow-hidden border-b border-white/5">
@@ -188,7 +191,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <StatusBar />
+      <StatusBar profile={profile} />
     </main>
   );
 }

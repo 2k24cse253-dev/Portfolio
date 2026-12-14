@@ -5,18 +5,17 @@ import Nav from "@/components/Nav";
 import StatusBar from "@/components/StatusBar";
 import Reveal from "@/components/Reveal";
 import Backdrop from "@/components/Backdrop";
-import { projects } from "@/data/content";
+import ProjectPdfButton from "@/components/ProjectPdfButton";
+import { getSiteData } from "@/lib/store";
 import { fashionImages } from "@/data/images";
 
 type Props = { params: Promise<{ id: string }> };
 
-export function generateStaticParams() {
-  return projects.map((p) => ({ id: p.id }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props) {
   const { id } = await params;
-  const project = projects.find((p) => p.id === id);
+  const project = getSiteData().projects.find((p) => p.id === id);
   if (!project) return { title: "Project — Varshinie A. R." };
   return {
     title: `${project.title} — Varshinie A. R.`,
@@ -26,6 +25,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ProjectDetailPage({ params }: Props) {
   const { id } = await params;
+  const { profile, projects } = getSiteData();
   const project = projects.find((p) => p.id === id);
   if (!project) notFound();
 
@@ -225,6 +225,9 @@ export default async function ProjectDetailPage({ params }: Props) {
                   )}
 
                   <div className="mt-6 flex flex-col gap-3">
+                    {project.pdfUrl && (
+                      <ProjectPdfButton pdfUrl={project.pdfUrl} />
+                    )}
                     {project.prototypeUrl && (
                       <a
                         href={project.prototypeUrl}
@@ -316,7 +319,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         </section>
       )}
 
-      <StatusBar />
+      <StatusBar profile={profile} />
     </main>
   );
 }

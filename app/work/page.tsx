@@ -5,14 +5,17 @@ import StatusBar from "@/components/StatusBar";
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
 import Backdrop from "@/components/Backdrop";
-import { projects } from "@/data/content";
+import { getSiteData } from "@/lib/store";
 import { fashionImages } from "@/data/images";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Work — Varshinie A. R.",
 };
 
 export default function WorkPage() {
+  const { profile, projects } = getSiteData();
   const featured = projects.filter((p) => p.featured && (p.image || p.prototypeUrl));
   const rest = projects.filter((p) => !featured.includes(p));
 
@@ -150,7 +153,7 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <StatusBar />
+      <StatusBar profile={profile} />
     </main>
   );
 }

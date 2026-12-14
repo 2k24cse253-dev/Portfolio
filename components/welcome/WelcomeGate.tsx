@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { profile } from "@/data/content";
+import type { Profile } from "@/data/content";
 
 const WelcomeScene = dynamic(() => import("./WelcomeScene"), {
   ssr: false,
@@ -18,9 +18,9 @@ const WelcomeScene = dynamic(() => import("./WelcomeScene"), {
 
 const STORAGE_KEY = "varshinie_welcome_seen";
 
-export default function WelcomeGate() {
+export default function WelcomeGate({ profile }: { profile: Profile }) {
   const [phase, setPhase] = useState<"loading" | "ready" | "exit" | "done">(
-    "loading"
+    "loading",
   );
 
   useEffect(() => {
@@ -63,7 +63,7 @@ export default function WelcomeGate() {
     >
       <div className="pointer-events-none absolute inset-0 hero-glow" />
       <div className="grid-lines pointer-events-none absolute inset-0 opacity-60" />
-      <WelcomeScene />
+      <WelcomeScene photo={profile.photo} />
 
       <div className="relative z-10 flex h-full w-full flex-col items-center justify-between px-6 py-10 text-center sm:py-12">
         <div

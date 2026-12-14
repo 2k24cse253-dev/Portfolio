@@ -1,6 +1,7 @@
-import { profile } from "@/data/content";
+import Link from "next/link";
+import type { Profile } from "@/data/content";
 
-export default function StatusBar() {
+export default function StatusBar({ profile }: { profile: Profile }) {
   return (
     <footer className="border-t border-white/10 bg-ink-2/80">
       <div className="container-page flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
@@ -38,6 +39,9 @@ export default function StatusBar() {
           <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="transition hover:text-cream">
             Phone
           </a>
+          <Link href="/admin" className="transition hover:text-cream">
+            Admin
+          </Link>
         </div>
         <p className="text-[11px] tracking-[0.14em] text-muted/70 uppercase">
           © {new Date().getFullYear()} {profile.name}

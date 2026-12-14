@@ -1,6 +1,6 @@
-import { profile } from "@/data/content";
+import type { Profile } from "@/data/content";
 
-export default function Marquee() {
+export default function Marquee({ profile }: { profile: Profile }) {
   const items = [...profile.marquee, ...profile.marquee];
   return (
     <div className="border-y border-white/10 bg-ink-2/60 py-4 overflow-hidden">

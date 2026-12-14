@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { profile } from "@/data/content";
+import type { Profile } from "@/data/content";
 import Tilt from "./Tilt";
 
 const tags = [
@@ -23,7 +23,7 @@ const toneClass: Record<string, string> = {
   plain: "border-white/15 text-cream/85",
 };
 
-export default function Hero() {
+export default function Hero({ profile }: { profile: Profile }) {
   const rootRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
